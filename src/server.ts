@@ -1,10 +1,16 @@
 import app from "./app.js";
-const PORT = process.env.PORT || 4000;
+import { initDB, pool } from "./db/index.js";
+import config from "./config/index.js";
 
-const startServer = () => {
+const startServer = async () => {
   try {
-    app.listen(PORT, () => {
-      console.log(`Example app listening on port ${PORT}`);
+    const time = await pool.query("SELECT NOW()");
+    console.log("Database connected successfully on:", time.rows[0].now);
+
+    initDB();
+
+    app.listen(config.port, () => {
+      console.log(`Server is running on port: ${config.port}`);
     });
   } catch (error) {
     console.error("failed to connect", error);
