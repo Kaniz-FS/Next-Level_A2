@@ -7,7 +7,7 @@ const startServer = async () => {
     const time = await pool.query("SELECT NOW()");
     console.log("Database connected successfully on:", time.rows[0].now);
 
-    initDB();
+    await initDB();
 
     app.listen(config.port, () => {
       console.log(`Server is running on port: ${config.port}`);
