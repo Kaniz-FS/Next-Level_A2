@@ -1,6 +1,5 @@
 import { pool } from "../../db/index.js";
 
-// book tickets
 const bookingTickets = async (
   event_id: number,
   attendee_id: number,
@@ -11,7 +10,6 @@ const bookingTickets = async (
   try {
     await client.query("BEGIN");
 
-    // Find event and lock the row
     const eventResult = await client.query(
       `SELECT * FROM events WHERE id = $1 FOR UPDATE`,
       [event_id],
@@ -24,28 +22,23 @@ const bookingTickets = async (
 
     const event = eventResult.rows[0];
 
-    // Check event ownership
     if (Number(event.organizer_id) === attendee_id) {
       await client.query("ROLLBACK");
       return "OWN_EVENT";
     }
 
-    // Check event date
     if (new Date(event.date).getTime() <= Date.now()) {
       await client.query("ROLLBACK");
       return "EVENT_PASSED";
     }
 
-    // Check available seats
     if (event.available_seats < tickets_booked) {
       await client.query("ROLLBACK");
       return "INSUFFICIENT_SEATS";
     }
 
-    // Calculate total price
     const total_price = Number(event.price) * tickets_booked;
 
-    // Decrease available seats
     await client.query(
       `
       UPDATE events
@@ -56,7 +49,6 @@ const bookingTickets = async (
       [tickets_booked, event_id],
     );
 
-    // Insert booking
     const bookingResult = await client.query(
       `
       INSERT INTO bookings
@@ -78,7 +70,6 @@ const bookingTickets = async (
   }
 };
 
-// getUserBookings
 const getUserBookings = async (attendee_id: number) => {
   const result = await pool.query(
     `
@@ -108,14 +99,12 @@ const getUserBookings = async (attendee_id: number) => {
   return result.rows;
 };
 
-// cancelBooking
 const cancelBooking = async (id: number, attendee_id: number) => {
   const client = await pool.connect();
 
   try {
     await client.query("BEGIN");
 
-    // Find booking and lock booking + event rows
     const bookingResult = await client.query(
       `
       SELECT *
@@ -133,13 +122,11 @@ const cancelBooking = async (id: number, attendee_id: number) => {
 
     const booking = bookingResult.rows[0];
 
-    // Check booking ownership
     if (Number(booking.attendee_id) !== attendee_id) {
       await client.query("ROLLBACK");
       return "NOT_OWNER";
     }
 
-    // Check booking status
     if (booking.status === "cancelled") {
       await client.query("ROLLBACK");
       return "ALREADY_CANCELLED";
@@ -160,12 +147,11 @@ const cancelBooking = async (id: number, attendee_id: number) => {
     }
     const eventDate = eventResult.rows[0].date;
 
-    // Check event date
     if (new Date(eventDate).getTime() <= Date.now()) {
       await client.query("ROLLBACK");
       return "EVENT_PASSED";
     }
-    // Update booking status
+
     const result = await client.query(
       `
       UPDATE bookings
@@ -177,7 +163,6 @@ const cancelBooking = async (id: number, attendee_id: number) => {
       [id],
     );
 
-    // Add tickets back to available seats
     await client.query(
       `
       UPDATE events

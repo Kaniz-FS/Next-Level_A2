@@ -5,7 +5,7 @@ const userRegistration: RequestHandler = async (req, res, next) => {
   try {
     const { name, email, password, role = "attendee" } = req.body;
 
-    // validation
+ 
     if (!name || !email || !password) {
       const errors = [];
 
@@ -52,7 +52,7 @@ const userRegistration: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // new register
+
     const newUser = await authService.registerUser(name, email, password, role);
 
     if (!newUser) {
@@ -63,7 +63,7 @@ const userRegistration: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // response
+   
     res.status(201).json({
       success: true,
       message: "User registered successfully",
@@ -78,7 +78,7 @@ const userLogin: RequestHandler = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    // validation
+    
     if (!email || !password) {
       const errors = [];
 
@@ -104,7 +104,7 @@ const userLogin: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // login
+    
     const result = await authService.loginUser(email, password);
 
     if (!result) {

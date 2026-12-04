@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import { bookingService } from "./booking.service.js";
 
-// Book tickets
+// bookingTickets
 const bookingTickets: RequestHandler = async (req, res, next) => {
   try {
     if (!req.user) {
@@ -87,7 +87,7 @@ const bookingTickets: RequestHandler = async (req, res, next) => {
   }
 };
 
-// Get user bookings
+// getUserBookings
 const getUserBookings: RequestHandler = async (req, res, next) => {
   try {
     if (!req.user) {
@@ -110,7 +110,7 @@ const getUserBookings: RequestHandler = async (req, res, next) => {
   }
 };
 
-// Cancel booking
+// cancelBooking
 const cancelBooking: RequestHandler = async (req, res, next) => {
   try {
     if (!req.user) {
@@ -174,7 +174,7 @@ const cancelBooking: RequestHandler = async (req, res, next) => {
     if (result === "EVENT_NOT_FOUND") {
       res.status(404).json({
         success: false,
-        message: "Event not Found",
+        message: "Event not found",
       });
       return;
     }

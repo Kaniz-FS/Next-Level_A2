@@ -1,13 +1,12 @@
 import type { RequestHandler } from "express";
 import { eventService } from "./event.service.js";
 
-// create event
+// createEvent
 const createEvent: RequestHandler = async (req, res, next) => {
   try {
     const { title, description, category, date, location, total_seats, price } =
       req.body;
 
-    // required fields validation
     if (
       !title ||
       !description ||
@@ -30,7 +29,6 @@ const createEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // string validation
     const stringField = { title, description, category, location };
 
     for (const [field, value] of Object.entries(stringField)) {
@@ -49,7 +47,6 @@ const createEvent: RequestHandler = async (req, res, next) => {
       }
     }
 
-    // total seats validation
     if (
       typeof total_seats !== "number" ||
       !Number.isInteger(total_seats) ||
@@ -68,7 +65,6 @@ const createEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // price validation
     if (typeof price !== "number" || !Number.isFinite(price) || price < 0) {
       res.status(400).json({
         success: false,
@@ -83,7 +79,6 @@ const createEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // date validation
     if (typeof date !== "string" || Number.isNaN(Date.parse(date))) {
       res.status(400).json({
         success: false,
@@ -98,7 +93,6 @@ const createEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // organizer ID from JWT
     const organizer_id = req.user?.id;
 
     if (!organizer_id) {
@@ -155,7 +149,6 @@ const getSingleEvent: RequestHandler = async (req, res, next) => {
   try {
     const id = Number(req.params.id);
 
-    // ID validation
     if (!Number.isInteger(id) || id <= 0) {
       res.status(400).send({
         success: false,
@@ -199,7 +192,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
     const id = Number(req.params.id);
     const payload = req.body;
 
-    // ID validation
     if (!Number.isInteger(id) || id <= 0) {
       res.status(400).send({
         success: false,
@@ -214,7 +206,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // request body validation
     if (
       !payload ||
       typeof payload !== "object" ||
@@ -234,7 +225,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // allowed fields
     const allowedFields = [
       "title",
       "description",
@@ -247,7 +237,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
 
     const fields = Object.keys(payload);
 
-    // invalid fields
     const invalidFields = fields.filter(
       (field) => !allowedFields.includes(field),
     );
@@ -264,7 +253,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // string fields validation
     const stringFields = ["title", "description", "category", "location"];
 
     for (const field of stringFields) {
@@ -286,7 +274,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       }
     }
 
-    // date validation
     if (
       payload.date !== undefined &&
       (typeof payload.date !== "string" ||
@@ -305,7 +292,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // total seats validation
     if (
       payload.total_seats !== undefined &&
       (typeof payload.total_seats !== "number" ||
@@ -325,7 +311,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // price validation
     if (
       payload.price !== undefined &&
       (typeof payload.price !== "number" ||
@@ -345,7 +330,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // check existing event
     const existingEvent = await eventService.getSingleEvent(id);
 
     if (!existingEvent) {
@@ -357,7 +341,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // check authenticated user
     if (!req.user) {
       res.status(401).send({
         success: false,
@@ -367,7 +350,6 @@ const updateEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // check event owner
     const organizerId = Number(req.user.id);
 
     if (Number(existingEvent.organizer_id) !== organizerId) {
@@ -416,7 +398,6 @@ const deleteEvent: RequestHandler = async (req, res, next) => {
   try {
     const id = Number(req.params.id);
 
-    // ID validation
     if (!Number.isInteger(id) || id <= 0) {
       res.status(400).send({
         success: false,
@@ -431,7 +412,6 @@ const deleteEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // check existing event
     const existingEvent = await eventService.getSingleEvent(id);
 
     if (!existingEvent) {
@@ -443,7 +423,6 @@ const deleteEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // check authenticated user
     if (!req.user) {
       res.status(401).send({
         success: false,
@@ -453,7 +432,6 @@ const deleteEvent: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    // check event owner
     const organizerId = Number(req.user.id);
 
     if (Number(existingEvent.organizer_id) !== organizerId) {

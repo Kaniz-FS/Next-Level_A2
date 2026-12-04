@@ -1,6 +1,6 @@
 import { pool } from "../../db/index.js";
 
-// create event
+// createEvent
 const createEvent = async (
   title: string,
   description: string,
