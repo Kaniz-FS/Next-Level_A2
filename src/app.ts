@@ -3,6 +3,7 @@ import cors from "cors";
 import { authRoute } from "./modules/auth/auth.route.js";
 import globalErrorHandler from "./middleware/globalErrorHandler.js";
 import { eventRoute } from "./modules/event/event.route.js";
+import { bookingRoute } from "./modules/booking/booking.route.js";
 
 const app = express();
 // middleware
@@ -16,6 +17,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/events", eventRoute);
+app.use("/api/v1/bookings", bookingRoute);
 
 // global error handler
 app.use(globalErrorHandler);

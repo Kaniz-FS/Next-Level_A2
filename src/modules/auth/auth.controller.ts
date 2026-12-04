@@ -1,16 +1,39 @@
-import { RequestHandler } from "express";
+import type { RequestHandler } from "express";
 import { authService } from "./auth.service.js";
 
 const userRegistration: RequestHandler = async (req, res, next) => {
   try {
     const { name, email, password, role = "attendee" } = req.body;
 
-    //  validation
+    // validation
     if (!name || !email || !password) {
+      const errors = [];
+
+      if (!name) {
+        errors.push({
+          field: "name",
+          message: "Name is required",
+        });
+      }
+
+      if (!email) {
+        errors.push({
+          field: "email",
+          message: "Email is required",
+        });
+      }
+
+      if (!password) {
+        errors.push({
+          field: "password",
+          message: "Password is required",
+        });
+      }
+
       res.status(400).json({
         success: false,
-        message: "Validation Failure",
-        data: null,
+        message: "Validation Error",
+        errors,
       });
       return;
     }
@@ -18,25 +41,29 @@ const userRegistration: RequestHandler = async (req, res, next) => {
     if (!["attendee", "organizer"].includes(role)) {
       res.status(400).json({
         success: false,
-        message: "Invalid role",
-        data: null,
+        message: "Validation Error",
+        errors: [
+          {
+            field: "role",
+            message: "Role must be attendee or organizer",
+          },
+        ],
       });
       return;
     }
 
-    //  new register
+    // new register
     const newUser = await authService.registerUser(name, email, password, role);
 
     if (!newUser) {
       res.status(409).json({
         success: false,
         message: "Email already registered",
-        data: null,
       });
       return;
     }
 
-    //  response
+    // response
     res.status(201).json({
       success: true,
       message: "User registered successfully",
@@ -53,10 +80,26 @@ const userLogin: RequestHandler = async (req, res, next) => {
 
     // validation
     if (!email || !password) {
+      const errors = [];
+
+      if (!email) {
+        errors.push({
+          field: "email",
+          message: "Email is required",
+        });
+      }
+
+      if (!password) {
+        errors.push({
+          field: "password",
+          message: "Password is required",
+        });
+      }
+
       res.status(400).json({
         success: false,
-        message: "Email and password are required",
-        data: null,
+        message: "Validation Error",
+        errors,
       });
       return;
     }
@@ -68,7 +111,6 @@ const userLogin: RequestHandler = async (req, res, next) => {
       res.status(401).json({
         success: false,
         message: "Invalid email or password",
-        data: null,
       });
       return;
     }
