@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req, res) => {
-  res.send("Hello backend");
+  res.send("Hello Next Level");
 });
 
 app.use("/api/v1/auth", authRoute);
