@@ -145,7 +145,7 @@ const updateEvent = async (id: number, payload: EventUpdatePayload) => {
 
       if (newAvailableSeats < 0) {
         await client.query("ROLLBACK");
-        return "SOLD_TICKETS_EXCEED";
+        return "SOLD_TICKET_EXCEED";
       }
 
       updatePayload.available_seats = newAvailableSeats;

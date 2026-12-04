@@ -56,7 +56,7 @@ const bookingTickets: RequestHandler = async (req, res, next) => {
     if (result === "OWN_EVENT") {
       res.status(403).json({
         success: false,
-        message: "You cannot book your own event",
+        message: "Organizer cannot book own event ",
       });
       return;
     }
@@ -64,7 +64,7 @@ const bookingTickets: RequestHandler = async (req, res, next) => {
     if (result === "EVENT_PASSED") {
       res.status(400).json({
         success: false,
-        message: "Cannot book a past event",
+        message: "Cannot book a passed event",
       });
       return;
     }
@@ -150,7 +150,7 @@ const cancelBooking: RequestHandler = async (req, res, next) => {
     if (result === "NOT_OWNER") {
       res.status(403).json({
         success: false,
-        message: "You are not allowed to cancel this booking",
+        message: "Booking belongs to another user",
       });
       return;
     }
@@ -166,7 +166,7 @@ const cancelBooking: RequestHandler = async (req, res, next) => {
     if (result === "EVENT_PASSED") {
       res.status(400).json({
         success: false,
-        message: "Cannot cancel booking after the event has started",
+        message: "Event already passed",
       });
       return;
     }

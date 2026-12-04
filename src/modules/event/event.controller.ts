@@ -444,7 +444,14 @@ const deleteEvent: RequestHandler = async (req, res, next) => {
     }
 
     const result = await eventService.deleteEvent(id);
-
+    if (!result) {
+      res.status(404).json({
+        success: false,
+        message: "Event not found",
+        data: null,
+      });
+      return;
+    }
     if (result === "CONFIRMED_BOOKING_EXIST") {
       res.status(400).send({
         success: false,
