@@ -174,7 +174,7 @@ const cancelBooking: RequestHandler = async (req, res, next) => {
     if (result === "EVENT_NOT_FOUND") {
       res.status(404).json({
         success: false,
-        message: "Event not found",
+        message: "Event not Found",
       });
       return;
     }
