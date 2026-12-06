@@ -5,7 +5,7 @@ import { eventService } from "./event.service.js";
 const createEvent: RequestHandler = async (req, res, next) => {
   try {
     const { title, description, category, date, location, total_seats, price } =
-      req.body;
+      req.body ?? {};
 
     if (
       !title ||

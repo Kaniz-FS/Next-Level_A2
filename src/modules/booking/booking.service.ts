@@ -32,7 +32,7 @@ const bookingTickets = async (
       return "EVENT_PASSED";
     }
 
-    if (event.available_seats < tickets_booked) {
+    if (Number(event.available_seats) < tickets_booked) {
       await client.query("ROLLBACK");
       return "INSUFFICIENT_SEATS";
     }
@@ -79,9 +79,9 @@ const getUserBookings = async (attendee_id: number) => {
         'id', events.id,
         'title', events.title,
         'date', to_char(
-         events.date,
+        events.date AT TIME ZONE 'UTC',
         'YYYY-MM-DD"T"HH24:MI:SS.MS'
-        ) || 'Z',
+         ) || 'Z'
         'location', events.location
       ) AS event,
       bookings.tickets_booked,
