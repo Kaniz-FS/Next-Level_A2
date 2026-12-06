@@ -25,7 +25,7 @@ The API uses JWT-based authentication and role-based authorization to secure pro
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Kaniz-FS/Next-Level_A2
 ```
 
 ### 2. Navigate to the Project Directory
@@ -197,7 +197,7 @@ Authorization: Bearer YOUR_JWT_TOKEN
   "date": "2026-12-10T10:00:00.000Z",
   "location": "Dhaka Tech Hub",
   "total_seats": 50,
-  "price": 1500.00
+  "price": 1500.0
 }
 ```
 
@@ -243,9 +243,9 @@ Authorization: Bearer YOUR_JWT_TOKEN
 
 **Optional Query Parameter:**
 
-| Parameter | Description |
-|-----------|-------------|
-| `search` | Case-insensitive partial search on event title or description |
+| Parameter | Description                                                   |
+| --------- | ------------------------------------------------------------- |
+| `search`  | Case-insensitive partial search on event title or description |
 
 **Example:**
 
@@ -606,7 +606,3 @@ Authorization: Bearer YOUR_JWT_TOKEN
 ## Interview Video
 
 **Interview Video Link:** [Add your Google Drive / YouTube video link here]
-
-## GitHub Repository
-
-**Repository Link:** [Add your GitHub repository URL here]
