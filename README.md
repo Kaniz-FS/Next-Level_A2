@@ -31,7 +31,7 @@ git clone https://github.com/Kaniz-FS/Next-Level_A2
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd lvl-02_ASS_02
+cd Next-Level_A2
 ```
 
 ### 3. Install Dependencies
@@ -605,4 +605,4 @@ Authorization: Bearer YOUR_JWT_TOKEN
 
 ## Interview Video
 
-**Interview Video Link:** [Add your Google Drive / YouTube video link here]
+**Interview Video Link:** https://drive.google.com/drive/folders/1rj5cff-T5ydZEGZCIYgz4rTPM6RBh9tB?usp=sharing
